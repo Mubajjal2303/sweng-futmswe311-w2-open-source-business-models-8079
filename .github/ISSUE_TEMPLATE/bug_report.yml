@@ -1,0 +1,87 @@
+name: Bug report
+description: Report something that is broken in the tracking API or the mobile client
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search existing issues first, then fill in the form as completely as you can.
+        **Do not include passwords, tokens or personal data.**
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Tracking API
+        - Mobile client (Android)
+        - Mobile client (iOS)
+        - Documentation
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: A clear and concise description of what the bug is.
+      placeholder: The shuttle marker freezes on the map after the app is idle for a few minutes.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably trigger the bug.
+      placeholder: |
+        1. Open the app
+        2. Select the "Main Gate - Hostel" route
+        3. Wait two minutes
+        4. See the marker stop moving
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What actually happened. Include error messages or screenshots.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system / device and version
+      description: Operating system or device model and version, such as Android 14 on Tecno Spark 10 or Windows 11 with Node 22.
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Project version or commit
+      description: App version, release tag or commit hash.
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste any log output. It will be formatted as code automatically.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I agree to follow this project's Code of Conduct.
+          required: true
